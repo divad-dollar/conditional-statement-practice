@@ -1,0 +1,258 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        body {
+            background: linear-gradient(40deg, rgb(69, 112, 255), rgb(5, 5, 235), purple);
+        }
+
+        .container {
+            background-color: rgba(24, 24, 163, 0.671);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            width: 300px;
+            height: 150px;
+            border-radius: 15px;
+            justify-content: center;
+            justify-items: center;
+            align-content: center;
+            justify-self: center;
+            box-shadow: 1px 2px 3px black, 2px 2px 3px rgba(24, 24, 163, 0.671);
+        }
+
+        .container:hover {
+            width: 320px;
+            margin-top: -10px;
+        }
+
+        button {
+            width: 150px;
+            height: 30px;
+            border-radius: 15px;
+            border: 0px;
+        }
+
+        input {
+            width: 200px;
+            height: 25px;
+            border: 0px;
+            border-radius: 10px;
+            background-color: white;
+        }
+
+        .container div {
+            width: 300px;
+            text-align: center;
+            height: 40px;
+            background-color: white;
+            border-radius: 10px;
+            border: 1px black solid;
+        }
+    </style>
+
+    <div class="container">
+        <input type="text" id="input" placeholder="type in address...">
+        <div id="show"> your addres will show here </div>
+        <button onclick="address()"> address</button>
+    </div><br>
+
+    <div class="container">
+        <input type="text" id="space" placeholder="type in essay...">
+        <div id="clean"> your text will show here </div>
+        <button onclick="spacealign()"> spacing</button>
+    </div><br>
+
+    <div class="container">
+        <input type="text" id="even" placeholder="type in number...">
+        <div id="result"> your result will show here... </div>
+        <button onclick="evennumber()">even or odd</button>
+    </div><br>
+
+    <div class="container">
+        <input type="text" id="weathercondition" placeholder="type in weather...">
+        <div id="conditional"> the condition will show here... </div>
+        <button onclick="weather()">weather condition</button>
+    </div><br>
+
+    <div class="container">
+        <h3>Know your weight status</h3>
+        <input type="number" placeholder="Height (in metres)" id="height">
+        <input type="number" placeholder="Weight (in Kilograms)" id="weight">
+        <button onclick="checkBMI()">Check</button>
+        <div id="showStatus">Check your condition here</div>
+    </div><br><br>
+
+    <div class="container">>
+        <input type="text" placeholder=" type in username" id="username">
+        <button onclick="user()">Check</button>
+        <div id="usertatus">username wil show here</div>
+    </div><br>
+
+    <div class="container">
+        <input type="number" placeholder="Weight (in Kilograms)" id="airline">
+        <button onclick="checkweight()">Check</button>
+        <div id="airlinestatus">Check your luggage weight here</div>
+    </div><br>
+
+    <div class="container">
+        <input type="email" placeholder="input your email here..." id="email"><br>
+        <button onclick="emailverification()">verify email</button>
+        <div id="verify"></div>
+    </div><br>
+
+    <div class="container">
+        <input type="number" placeholder="student score" id="score"><br>
+        <button onclick="studentgrade()">grade</button>
+        <div id="grade"></div>
+    </div><br>
+
+    <div class="container">
+        <input type="number" placeholder="price" id="amount"><br>
+        <button onclick="discountprice()">discount-price</button>
+        <div id="discount"></div>
+    </div>
+
+
+    <script>
+
+        const address = () => {
+            console.log(input.value);
+            const text = input.value
+            let lowerText = text.toLowerCase();
+            show.innerHTML = lowerText
+        }
+
+        const spacealign = () => {
+            console.log(space.value);
+            const text = space.value
+            let noSpaces = text.trim().replace(/\s+/g, ' ');
+            clean.innerHTML = noSpaces
+        }
+        const evennumber = () => {
+            console.log(even.value);
+            const answer = Number(even.value) % 2
+            if (answer % 2 === 0) {
+                result.innerHTML = 'true, You are one of our luckey members'
+            }
+            else {
+                result.innerHTML = 'False, try again next time'
+            }
+        }
+        const weather = () => {
+            console.log(weathercondition.value);
+            if (weathercondition.value < 19) {
+                conditional.innerHTML = 'Cold weather'
+            }
+            else if (weathercondition.value >= 20 && weathercondition.value <= 28) {
+                conditional.innerHTML = 'Warm weather'
+            }
+            else if (weathercondition.value > 28) {
+                conditional.innerHTML = 'Hot weather'
+            }
+
+
+        }
+
+        const checkBMI = () => {
+            if (height.value == '' || weight.value == '') {
+                alert('Fill in the empty space(S)')
+            } else {
+                console.log(height.value, weight.value);
+                const formula = Number(weight.value) / (Number(height.value) ** 2)
+                console.log(formula);
+                if (formula < 18.5) {
+                    showStatus.innerHTML = "You are underweight, you need to eat more"
+                } else if (formula >= 18.5 && formula <= 24.9) {
+                    showStatus.innerHTML = "You are healthy, keep it up"
+                } else if (formula >= 25 && formula <= 29.9) {
+                    showStatus.innerHTML = "You are overweight, keep it down"
+                } else if (formula >= 30) {
+                    showStatus.innerHTML = "You are obese, visit an hospital ASAP"
+                }
+            }
+        }
+        const user = () => {
+            const name = username.value;
+            const pattern = /^[A-Za-z0-9_]+$/;
+
+            if (pattern.test(name)) {
+                usertatus.innerText = "✅ Valid username!";
+            } else {
+                usertatus.innerText = "❌ Invalid! Use only letters, numbers, and underscores.";
+            }
+        }
+        const checkweight = () => {
+            if (airline.value < 20) {
+                airlinestatus.innerHTML = '✅ under airline ALLOWWED!!!'
+            }
+            else if (airline.value >= 20 && airline.value <= 30) {
+                airlinestatus.innerHTML = '✅ ALLOWWED!!!'
+            }
+            else if (airline.value > 30) {
+                airlinestatus.innerHTML = '❌ OVER-WEIGHT!!!'
+            }
+        }
+        const emailverification = () => {
+            let domain = email.value
+            const validdomain = domain.toLowerCase().endsWith("@oauife.edu.ng");
+            if (validdomain) {
+                verify.innerHTML = "✅ Valid OAU email"
+            }
+            else {
+                verify.innerHTML = "❌ Invalid OAU email must end with @oauife.edu.ng";
+            }
+
+        }
+        const studentgrade = () => {
+            const number = Number(score.value)
+            console.log(Number(score.value));
+            if (score.value <= 39) {
+                grade.innerHTML = 'Fail'
+            }
+            else if (score.value >= 40 && score.value <= 49) {
+                grade.innerHTML = 'Pass'
+            }
+            else if (score.value >= 50 && score.value <= 59) {
+                grade.innerHTML = 'Good'
+            }
+            else if (score.value >= 60 && score.value <= 69) {
+                grade.innerHTML = 'Very Good'
+            }
+            else if (score.value >= 70 && score.value <= 100) {
+                grade.innerHTML = 'Excellent'
+            }
+        }
+        const discountprice = () => {
+            const price = amount.value
+            console.log(amount.value);
+
+            if (amount.value < 5000) {
+                discount.innerHTML = 'No discount'
+            }
+            else if (amount.value >= 5000 && amount.value <= 10000) {
+                calculation = 5 / 100 * Number(amount.value)
+                discount.innerHTML = calculation
+            }
+            else if (amount.value >= 10001 && amount.value <= 20000) {
+                calculation = 10 / 100 * Number(amount.value)
+                discount.innerHTML = calculation
+            }
+            else if (amount.value > 20000) {
+                calculation = 15 / 100 * Number(amount.value)
+                discount.innerHTML = calculation
+            }
+        }
+
+    </script>
+</body>
+
+</html>
