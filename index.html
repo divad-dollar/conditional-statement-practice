@@ -60,24 +60,28 @@
     </style>
 
     <div class="container">
+        <h1>Address</h1>
         <input type="text" id="input" placeholder="type in address...">
         <div id="show"> your addres will show here </div>
         <button onclick="address()"> address</button>
     </div><br>
 
     <div class="container">
+        <h1>Essay cleaner</h1>
         <input type="text" id="space" placeholder="type in essay...">
         <div id="clean"> your text will show here </div>
         <button onclick="spacealign()"> spacing</button>
     </div><br>
 
     <div class="container">
+        <h1>Even or odd</h1>
         <input type="text" id="even" placeholder="type in number...">
         <div id="result"> your result will show here... </div>
         <button onclick="evennumber()">even or odd</button>
     </div><br>
 
     <div class="container">
+        <h1>Weather condition</h1>
         <input type="text" id="weathercondition" placeholder="type in weather...">
         <div id="conditional"> the condition will show here... </div>
         <button onclick="weather()">weather condition</button>
@@ -91,31 +95,36 @@
         <div id="showStatus">Check your condition here</div>
     </div><br><br>
 
-    <div class="container">>
+    <div class="container">
+        <h3>Know your weight status</h3>
         <input type="text" placeholder=" type in username" id="username">
         <button onclick="user()">Check</button>
         <div id="usertatus">username wil show here</div>
     </div><br>
 
     <div class="container">
+        <h1>Airline luggage check</h1>
         <input type="number" placeholder="Weight (in Kilograms)" id="airline">
         <button onclick="checkweight()">Check</button>
         <div id="airlinestatus">Check your luggage weight here</div>
     </div><br>
 
     <div class="container">
+        <h1>Email verification</h1>
         <input type="email" placeholder="input your email here..." id="email"><br>
         <button onclick="emailverification()">verify email</button>
         <div id="verify"></div>
     </div><br>
 
     <div class="container">
+        <h1>Grade check</h1>
         <input type="number" placeholder="student score" id="score"><br>
         <button onclick="studentgrade()">grade</button>
         <div id="grade"></div>
     </div><br>
 
     <div class="container">
+        <h1>Discount calculation</h1>
         <input type="number" placeholder="price" id="amount"><br>
         <button onclick="discountprice()">discount-price</button>
         <div id="discount"></div>
@@ -230,6 +239,9 @@
             else if (score.value >= 70 && score.value <= 100) {
                 grade.innerHTML = 'Excellent'
             }
+             else {
+                grade.innerHTML = 'Error'
+            }
         }
         const discountprice = () => {
             const price = amount.value
@@ -254,5 +266,6 @@
 
     </script>
 </body>
+
 
 </html>
